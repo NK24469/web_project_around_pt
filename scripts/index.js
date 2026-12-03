@@ -27,10 +27,7 @@ const initialCards = [
 
 const cardsList = document.querySelector(".cards__list");
 
-function getCardElement(
-  name = "Lugar sem nome",
-  link = "./images/placeholder.jpg",
-) {
+function getCardElement(name, link) {
   const cardTemplate = document
     .querySelector("#card__template")
     .content.querySelector(".card");
@@ -230,7 +227,5 @@ cardInputList.forEach((input) => {
 
 cardAddBtn.addEventListener("click", () => {
   toggleButtonState(cardInputList, cardSubmitButton);
-  console.log(cardNameInput.validity.valid);
-  console.log(cardLinkInput.validity.valid);
   openModal(popupNewCard);
 });
