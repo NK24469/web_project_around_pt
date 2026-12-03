@@ -90,9 +90,11 @@ const cardAddBtn = document.querySelector(".profile__add-button");
 const popupNewCard = document.querySelector("#new-card-popup");
 const popupNewCardClose = popupNewCard.querySelector(".popup__close");
 const newCardForm = document.querySelector("#new-card-form");
+const cardSubmitButton = newCardForm.querySelector(".popup__button");
 
 const cardNameInput = document.querySelector(".popup__input_type_card-name");
 const cardLinkInput = document.querySelector(".popup__input_type_url");
+const cardInputList = [cardNameInput, cardLinkInput];
 
 const imagePopup = document.querySelector("#image-popup");
 const imagePopupClose = imagePopup.querySelector(".popup__close");
@@ -217,4 +219,18 @@ popupClose.addEventListener("click", function () {
 
 imagePopupClose.addEventListener("click", () => {
   closeModal(imagePopup);
+});
+
+cardInputList.forEach((input) => {
+  input.addEventListener("input", () => {
+    checkInputValidity(newCardForm, input);
+    toggleButtonState(cardInputList, cardSubmitButton);
+  });
+});
+
+cardAddBtn.addEventListener("click", () => {
+  toggleButtonState(cardInputList, cardSubmitButton);
+  console.log(cardNameInput.validity.valid);
+  console.log(cardLinkInput.validity.valid);
+  openModal(popupNewCard);
 });
