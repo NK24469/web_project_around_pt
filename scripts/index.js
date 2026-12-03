@@ -132,6 +132,7 @@ function showInputError(formElement, inputElement) {
   const errorElement = formElement.querySelector("#" + errorId);
 
   errorElement.textContent = inputElement.validationMessage;
+  console.log(inputElement.validationMessage);
   errorElement.classList.add("popup__error_visible");
   inputElement.classList.add("popup__input_type_error");
 }

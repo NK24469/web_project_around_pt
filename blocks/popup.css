@@ -119,10 +119,10 @@
 
 .popup__error {
   visibility: hidden;
-  position: absolute;
   font-size: 12px;
-  top: 62px;
   color: red;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .popup__error_visible {
@@ -138,7 +138,8 @@
 }
 
 .popup__field {
-  position: relative;
+  display: flex;
+  flex-direction: column;
 }
 
 @media screen and (max-width: 544px) {
