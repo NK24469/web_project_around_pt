@@ -98,6 +98,8 @@ const imagePopupClose = imagePopup.querySelector(".popup__close");
 const imagePopupImage = imagePopup.querySelector(".popup__image");
 const imagePopupCaption = imagePopup.querySelector(".popup__caption");
 
+const popupList = document.querySelectorAll(".popup");
+
 function openModal(modal) {
   modal.classList.add("popup_is-opened");
 }
@@ -228,4 +230,12 @@ cardInputList.forEach((input) => {
 cardAddBtn.addEventListener("click", () => {
   toggleButtonState(cardInputList, cardSubmitButton);
   openModal(popupNewCard);
+});
+
+popupList.forEach((popup) => {
+  popup.addEventListener("click", (evt) => {
+    if (evt.target === evt.currentTarget) {
+      closeModal(evt.currentTarget);
+    }
+  });
 });
