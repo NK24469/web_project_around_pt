@@ -100,6 +100,7 @@ const imagePopupCaption = imagePopup.querySelector(".popup__caption");
 
 const popupList = document.querySelectorAll(".popup");
 
+
 function openModal(modal) {
   modal.classList.add("popup_is-opened");
 }
@@ -238,4 +239,14 @@ popupList.forEach((popup) => {
       closeModal(evt.currentTarget);
     }
   });
+});
+
+document.addEventListener("keydown", (evt) => {
+  if (evt.key === "Escape") {
+    const openedPopup = document.querySelector(".popup_is-opened");
+
+    if (openedPopup !== null) {
+      closeModal(openedPopup);
+    }
+  }
 });
