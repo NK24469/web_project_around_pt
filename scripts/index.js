@@ -100,15 +100,25 @@ const imagePopupCaption = imagePopup.querySelector(".popup__caption");
 
 const popupList = document.querySelectorAll(".popup");
 
+function handleEscClose(evt) {
+  if (evt.key === "Escape") {
+    const openedPopup = document.querySelector(".popup_is-opened");
+
+    if (openedPopup !== null) {
+      closeModal(openedPopup);
+    }
+  }
+}
 
 function openModal(modal) {
   modal.classList.add("popup_is-opened");
+  document.addEventListener("keydown", handleEscClose);
 }
 
 function closeModal(modal) {
   modal.classList.remove("popup_is-opened");
+  document.removeEventListener("keydown", handleEscClose);
 }
-
 function fillProfileForm() {
   nameInput.value = profileName.textContent;
   aboutInput.value = profileAbout.textContent;
@@ -127,47 +137,6 @@ function handleProfileFormSubmit(evt) {
   profileAbout.textContent = aboutInput.value;
 
   closeModal(profileEditModal);
-}
-
-function showInputError(formElement, inputElement) {
-  const errorId = inputElement.id + "-error";
-  const errorElement = formElement.querySelector("#" + errorId);
-
-  errorElement.textContent = inputElement.validationMessage;
-  console.log(inputElement.validationMessage);
-  errorElement.classList.add("popup__error_visible");
-  inputElement.classList.add("popup__input_type_error");
-}
-
-function hideInputError(formElement, inputElement) {
-  const errorId = inputElement.id + "-error";
-  const errorElement = formElement.querySelector("#" + errorId);
-
-  errorElement.textContent = "";
-  errorElement.classList.remove("popup__error_visible");
-  inputElement.classList.remove("popup__input_type_error");
-}
-
-function checkInputValidity(formElement, inputElement) {
-  if (!inputElement.validity.valid) {
-    showInputError(formElement, inputElement);
-  } else {
-    hideInputError(formElement, inputElement);
-  }
-}
-
-function toggleButtonState(inputList, buttonElement) {
-  const hasInvalidInput = inputList.some((inputElement) => {
-    return !inputElement.validity.valid;
-  });
-
-  if (hasInvalidInput) {
-    buttonElement.disabled = true;
-    buttonElement.classList.add("popup__button_disabled");
-  } else {
-    buttonElement.disabled = false;
-    buttonElement.classList.remove("popup__button_disabled");
-  }
 }
 
 function handleCardFormSubmit(evt) {
@@ -198,10 +167,6 @@ function handleCardImageClick(evt) {
 }
 
 newCardForm.addEventListener("submit", handleCardFormSubmit);
-
-cardAddBtn.addEventListener("click", () => {
-  openModal(popupNewCard);
-});
 
 popupNewCardClose.addEventListener("click", () => {
   closeModal(popupNewCard);
@@ -239,14 +204,4 @@ popupList.forEach((popup) => {
       closeModal(evt.currentTarget);
     }
   });
-});
-
-document.addEventListener("keydown", (evt) => {
-  if (evt.key === "Escape") {
-    const openedPopup = document.querySelector(".popup_is-opened");
-
-    if (openedPopup !== null) {
-      closeModal(openedPopup);
-    }
-  }
 });

@@ -49,7 +49,7 @@ web_project_around_pt/
 ├── vendor/
 ├── index.html
 └── README.md
-´´´´
+´´´
 ## Como executar
 
 Clone este repositório:
